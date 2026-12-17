@@ -1,0 +1,116 @@
+# Run `xcodegen` to create BunkerliMail.xcodeproj from this file. Set BUNKERLI_APP_ID first, to an ID of your own.
+name: BunkerliMail
+options:
+  deploymentTarget: { macOS: "26.0", iOS: "26.0" }
+packages:
+  BunkerliMail: { path: . }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+targets:
+  BunkerliMail:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - { path: App-iOS/PrivacyInfo.xcprivacy, buildPhase: resources }
+    dependencies:
+      - { package: BunkerliMail, product: MailUI }
+      - { package: BunkerliMail, product: MailPresentation }
+      - { package: BunkerliMail, product: MailEngine }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "${BUNKERLI_APP_ID}"
+        PRODUCT_NAME: Bunkerli Mail
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        # Another app to macOS, with its own data, so it can run next to the installed one.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: "${BUNKERLI_APP_ID}.mac.dev"
+          PRODUCT_NAME: Bunkerli Mail Dev
+        # Otherwise, Xcode may let any program on the Mac attach a debugger and read decrypted mail.
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        # Only for the local test server. Bunkerli Mail itself refuses http except on loopback.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+    entitlements:
+      path: App/BunkerliMail.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+        # For the download button next to attachments.
+        com.apple.security.files.downloads.read-write: true
+  # iPhone and iPad.
+  BunkerliMail-iOS:
+    type: application
+    platform: iOS
+    sources: [App-iOS]
+    dependencies:
+      - { package: BunkerliMail, product: MailUI }
+      - { package: BunkerliMail, product: MailPresentation }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "${BUNKERLI_APP_ID}"
+        PRODUCT_NAME: Bunkerli Mail
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        # Crypto/ is built only for Apple silicon.
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+      configs:
+        # Another app, like on the Mac, with its own data.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: "${BUNKERLI_APP_ID}.dev"
+          PRODUCT_NAME: Bunkerli Mail Dev
+    info:
+      path: App-iOS/Info.plist
+      properties:
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        # To look for new mail now and then.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [bunkerli-mail.check]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # Only for the local test server. Bunkerli Mail itself refuses http except on loopback.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+  # Uses the app as a person would, on the local test server.
+  TouchUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/TouchUITests]
+    dependencies: [{ target: BunkerliMail-iOS }]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        PRODUCT_BUNDLE_IDENTIFIER: "${BUNKERLI_APP_ID}.uitests"
+schemes:
+  BunkerliMail:
+    build: { targets: { BunkerliMail: all } }
+    run: { config: Debug }
+    archive: { config: Release }
+  BunkerliMail-iOS:
+    build: { targets: { BunkerliMail-iOS: all } }
+    run: { config: Debug }
+    test: { config: Debug, targets: [TouchUITests, { package: BunkerliMail/MailUITests }] }
+    archive: { config: Release }

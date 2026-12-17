@@ -1,0 +1,42 @@
+From: Mira Holt <mira@example.com>
+To: me@example.com
+Subject: Boat share
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/encrypted;
+	protocol="application/pgp-encrypted";
+	boundary="=_99db66bbffce1db16448e60bc7084385"
+
+OpenPGP/MIME message (Automatically encrypted by Stalwart)
+
+--=_99db66bbffce1db16448e60bc7084385
+Content-Type: application/pgp-encrypted
+
+Version: 1
+
+--=_99db66bbffce1db16448e60bc7084385
+Content-Type: application/octet-stream; name="encrypted.asc"
+Content-Disposition: inline; filename="encrypted.asc"
+
+-----BEGIN PGP MESSAGE-----
+
+wU4Do33La9lj9+ESAQdAiuieUnivDrhWj019WwFDIIuteKN8BjcymtL7Q9gxNAQg
+ZuG2ClaYsxWILAr5gkjMUvNnFctm6CBBiM4yZvjjnuzSwcIBu+cipyqIOmFx8Fyx
+IrOQ9gBqGA+zaORwM6u22QArU87G8rDFxzJG3+xACEydLtnZmydT+s70L6DGnXZ/
+zYNh+JklFtaiGmqONx+fmd93ANqYfWkUTHVkFT5sliknE0s8D23QwBVRE8HHx3/2
+5s3bjlmnfLn12AC1Q52a/vYvYxa9w5kMIWYGbbvaF47KHWYNVpcEryZC4qbPrk91
+nmOnGB2YEh+PhQXgnudPzE37ITb+ZkKH0Ruh1oI/1MqvpJuSI9qFDQ6jj+RsZHLw
+KegEOYZvOJbVlV830o0BljRUfrgLDvzsl9q0L9cTdqlg96rmPiD8PQl43d4QLrWt
+MLBIVnnqqq55yhJiOp9wVBg37zGT+FdA7KD6Xjrb8+W832TYClLYs2EKVpZt4FtT
+6824zGfOfZ9m6qB6Y6z6PZJnoEHzRYrt7jriu+10tASqkoCRZVSvTvnPLVYIVkQb
+O9DqwF/h9mrvcLcE3KM8HPuUB84u36T70dGU7BRgi3knqLN2yAMq/Tp+8qJg40ku
+qfDOpUHTJenCThcmYF5I7zS7eILuMTxaR7YgyhXJ/tVCBexPbHPr+OUenWqlFl34
+qC2Bm1fQFdgnGoF5hG/1OfoYbPHHLI7BgO3FLtxdwleYImbN945/CmzP4Ki7YZ8U
+K3ZqgKbcvrxIGa0LpNGHvM65vhDteNso3tKo2Y2QAF/yHjpvCv56lhYL8x0ljGuM
+JuRtGEZYIPYcoXYWwIRZx8mXgcqL6Zo0R4mmOXJwgjQgFbq71/PZJMBlr/O1j2QR
+svWwhmIePm2nLQluAe8Pocvn6Uyg9i+23tvp6GOTgI7w1Cm8cJVw6RlIBv2Q8bUj
+fTLOWGk=
+=zcA9
+-----END PGP MESSAGE-----
+
+--=_99db66bbffce1db16448e60bc7084385--

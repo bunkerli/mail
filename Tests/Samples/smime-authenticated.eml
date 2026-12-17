@@ -1,0 +1,21 @@
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+To: me@example.com
+From: Lena Fischer <lena@example.com>
+Subject: Contract, encrypted the new way
+MIME-Version: 1.0
+Content-Disposition: attachment; filename="smime.p7m"
+Content-Type: application/pkcs7-mime; smime-type=authEnveloped-data; name="smime.p7m"
+Content-Transfer-Encoding: base64
+
+MIIB/QYLKoZIhvcNAQkQARegggHsMIIB6AIBADGCAVUwggFRAgEAMDkwITEfMB0G
+A1UEAwwWSGFyYm91ciBNYWlsIEF1dGhvcml0eQIUJTm0sHIrLF7huSDJAk8Edown
+hqUwDQYJKoZIhvcNAQEBBQAEggEAPIWMKBaMZqj6Cj0Gp+9QFpoWCCekfBche8LX
+uVbuR4y28iGZMWrhzZLNJVIyzv7BwTyfPSathwsQo2iuENCzEPSOZxQ/RRsibBZz
+CYy8EXfcla1YnUWiTCv4P49dfgWm7M/XgARUCmhZ4cIb6jHbHc6jcpkdde6kW0fy
+oukc93XnzeAs5JpUkvkgoQv2P8Hmh8yTPkVkrwCqcI8kAwyHsEcFEreyv+O04mR+
+iZJ33DgUhpJGU26LNBpNhzrmjjaiC8gxQ/B0o5RkIEP0DcaT6GW0EOH0G3NmwluY
+Afg5EM5k/KJatps3EBwiVld1OOOtbeDQ+L+drbOo5yq9z2j8BjB4BgkqhkiG9w0B
+BwEwHgYJYIZIAWUDBAEuMBEEDFlQgEVALOBbJQVnBQIBEIBL8Wt4MBl7bKU20+id
+f2SPlNBFeo/PKtizwHcmlHz01eO9zZN8052aCpkZDFpGJPmKHHqxyNXqLyKceOz+
+wM8BktrQKQdwbF0qNTDwBBALT0kqIh+wqlmOiadimnMt
+

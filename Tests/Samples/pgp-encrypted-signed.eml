@@ -1,0 +1,36 @@
+From: Noor Haddad <noor@example.org>
+To: me@example.com
+Subject: ...
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="outer"
+
+--outer
+Content-Type: application/pgp-encrypted
+
+Version: 1
+
+--outer
+Content-Type: application/octet-stream; name="encrypted.asc"
+
+-----BEGIN PGP MESSAGE-----
+
+wV4Do33La9lj9+ESAQdA1I5oSoPVlh7UtZt1EjjU5ndmrtgJK+I6dPm3UbpopQcw
+PKJ9Nqe88E/qSFQ6b1yvYlJxnVFfaJYRX3wOOKvnK1cp8PlfaxbRkTdfQXIYN2SW
+0sGZAceFxxSzkdi+jeaU8DTX4nA8S3PfxkdcGO3/Tam3SZGqCHyI4QS8VCV6+fJZ
+4azrBW8vXtXYoMvyO3rRzUOeFaFZxSs2jJJCozEGoP9wpGb816e06VgwoUODYu6r
+Rd/OKQfrOMCQomQJwl2z+2XNfqznkrDlAVZA+HvQCFSQEdnjsOQs74TA4yHrmn0B
+KvXzN8JOkVM1CmlJop1Dni2Vo/mbz1li/v1fxmMdzDyWye9NPIyV8dPWo6JRzlSG
+toSIjE/gXdEBgCt7GZ4qDVGlO3aqRwiFokhDw7q/Nv8IMWvcUfkMjGST0Lo6P6gN
+IiAwDOFEv7KgyEauQEwoIti9Ae/qzi4MG94eZJhFddV/uO0Iwvfl5eh1zhnTFBTp
+el0T0FqQGC9DO2l6fSEu5V3WLQtHURBPsIlJdxOSQCTw3wpB816WBUphkS+kg30F
+NDf+mpTOPdnTa7MdZGT4AO2azBh6jLm0SxhbO/TuYfLd6MmUXgOu5QTje1+PMwXQ
+heEpspbys4m5fYoz/aFYFNvPeeU5aKqW014drFngfxooO2R3ZwZotse7nfM5O2gP
+mmw54FaKdlhoZ8KSqnPv64g9ynobvD8+zYqQpQNuy7eYGMrv1sMq766mtffXn02z
+5B0bC9cQo+j+G7JLILIyXfUcm2oU5I2wIBQG9G1t4f4KTho3Th+yZLp15X5tE1/w
+K0oEkghX6qKyUvgmvagxPJ1B8Rb09w7qfoP/hwm/mtImKFDm8V6SJrLMY/rRmF5y
+QBtNFboChm+XFd92merkRPgqUk/M+tgW0km60Q==
+=TRB0
+-----END PGP MESSAGE-----
+
+--outer--

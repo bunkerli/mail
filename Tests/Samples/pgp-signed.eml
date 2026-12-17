@@ -1,0 +1,24 @@
+From: Noor Haddad <noor@example.org>
+To: me@example.com
+Subject: Ferry times
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512; protocol="application/pgp-signature"; boundary="signed"
+
+--signed
+Content-Type: text/plain; charset=utf-8
+
+The ferry leaves at 7:40, not at 8.
+
+--signed
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnUEABYKAB0WIQTZGG6yTNS1qqyUGPbOeN3aIrJpbwUCax/riQAKCRDOeN3aIrJp
+b08HAP9o1OSwvpSLtIhWApa46mzI/lGc9e3Ux274TEn3v9ZuEQD/S59vGSsKgrIQ
+9p/WqZL+bpk23CS1XrD08uQEF0b+PQE=
+=6XYk
+-----END PGP SIGNATURE-----
+
+--signed--

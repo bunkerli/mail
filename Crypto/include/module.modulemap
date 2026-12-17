@@ -1,0 +1,4 @@
+module BunkerliCryptoC {
+    header "bunkerli_crypto.h"
+    export *
+}

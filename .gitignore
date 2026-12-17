@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+.DS_Store
+.test-server.json
+BunkerliMail.xcodeproj/
+App/Info.plist
+App-iOS/Info.plist
+App/BunkerliMail.entitlements
+Crypto/target/
+Crypto/build/

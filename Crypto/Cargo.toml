@@ -1,0 +1,34 @@
+[package]
+name = "bunkerli-crypto"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+# C callers see only what include/bunkerli_crypto.h declares.
+
+# Pinned exactly. Update on purpose, after reading the release notes.
+[dependencies]
+pgp = "=0.22.1"
+openssl = { version = "=0.10.82", features = ["vendored"] }
+# Already part of `openssl`. Needed directly for two functions it doesn't wrap.
+openssl-sys = "=0.9.118"
+foreign-types = "0.3.2"
+# Already part of `pgp`, which wants its random numbers from here.
+rand = "=0.8.8"
+
+# Turns on OpenSSL's old ciphers, which certificate files from Keychain Access still use.
+# They're loaded only while such a file is being imported.
+[build-dependencies]
+openssl-src = { version = "=300.6.1", features = ["legacy"] }
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+# Malformed mail may make a library panic. That has to be caught, not end the app.
+panic = "unwind"
+
+# macOS 27 can't load build helpers that Rust 1.94 has stripped ("mis-aligned LINKEDIT").
+[profile.release.build-override]
+strip = "none"

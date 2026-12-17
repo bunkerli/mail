@@ -1,0 +1,26 @@
+From: Noor Haddad <noor@example.org>
+To: me@example.com
+Subject: ...
+Date: Mon, 14 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="outer"
+
+--outer
+Content-Type: application/pgp-encrypted
+
+Version: 1
+
+--outer
+Content-Type: application/octet-stream; name="encrypted.asc"
+
+-----BEGIN PGP MESSAGE-----
+
+wV4Dlsj8d8/YRzISAQdAFzogEpQkF5nCrxEoEoxdQZnsu7/xFTUlNHXARaNa71Ew
+GXlzafA1+g85ZUH087mQPhVT+QYCzkbhV2pFba2K33h65Ek2hqXJ7KFNKiiqJbfd
+0mMBj/1JHL8+Mc21kjmuhFyJLEwA+qEuLpMRz+v4LPsFV8+nU8qL8mdmhbjzYMm3
+lHGeSnjbAM1YwkAImJsMgx01HX7Qn+ir6/YZuSIPUgjmANJ9kkcZrxYZ/ZQpcXTl
+qGeLzXQ=
+=plFu
+-----END PGP MESSAGE-----
+
+--outer--
